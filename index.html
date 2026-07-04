@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Claura Sita Ramdiny — Software Developer dengan latar belakang Komputerisasi Akuntansi. Membangun sistem informasi, aplikasi keuangan, dan produk digital yang presisi.">
+<meta name="theme-color" content="#0B0E14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230B0E14'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23C9A961' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<title>Claura Sita Ramdiny — Software Developer & Komputerisasi Akuntansi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;
+    --surface:#12161F;
+    --surface-2:#171C27;
+    --line:#242B38;
+    --text:#E8E6DF;
+    --muted:#8B8F98;
+    --accent:#C9A961;
+    --accent-dim:#8A784A;
+    --slate:#6B7A8F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:var(--bg);}
+
+  /* subtle grain texture for tactile feel */
+  body::after{
+    content:'';
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:5;
+    opacity:0.035;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* SCROLL REVEAL */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1);
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-stagger.in > *{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *{
+    opacity:0;transform:translateY(20px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal-stagger.in > *:nth-child(1){transition-delay:.05s;}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:.15s;}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.25s;}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:.35s;}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:.45s;}
+
+  /* SIGNATURE ELEMENT: accounting stamp */
+  .stamp{
+    position:absolute;
+    width:118px;height:118px;
+    border:2px solid var(--accent);
+    border-radius:50%;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    transform:rotate(-14deg) scale(0);
+    opacity:0;
+    transition:transform .6s cubic-bezier(.34,1.56,.64,1), opacity .3s ease;
+    pointer-events:none;
+  }
+  .stamp.in{transform:rotate(-14deg) scale(1);opacity:0.9;}
+  .stamp::before{
+    content:'';position:absolute;inset:6px;
+    border:1px dashed var(--accent-dim);
+    border-radius:50%;
+  }
+  .stamp-text{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:1.5px;
+    color:var(--accent);text-transform:uppercase;
+    text-align:center;line-height:1.5;
+  }
+  .stamp-check{font-size:20px;color:var(--accent);margin-bottom:2px;}
+
+  /* nav link underline sweep */
+  .navlinks a{
+    transition:color .25s ease;position:relative;
+    padding-bottom:4px;
+  }
+  .navlinks a::after{
+    content:'';position:absolute;left:0;bottom:0;
+    width:100%;height:1px;background:var(--accent);
+    transform:scaleX(0);transform-origin:right;
+    transition:transform .3s ease;
+  }
+  .navlinks a:hover::after, .navlinks a:focus-visible::after{transform:scaleX(1);transform-origin:left;}
+  .navlinks a.active{color:var(--accent);}
+  .navlinks a.active::after{transform:scaleX(1);transform-origin:left;}
+
+  /* SCROLL PROGRESS */
+  #scrollProgress{
+    position:fixed;top:0;left:0;height:2px;
+    background:linear-gradient(90deg, var(--accent-dim), var(--accent));
+    width:0%;z-index:201;
+    transition:width .1s linear;
+  }
+
+  /* BACK TO TOP */
+  #backToTop{
+    position:fixed;right:24px;bottom:24px;z-index:150;
+    display:flex;align-items:center;gap:8px;
+    padding:10px 16px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--muted);
+    opacity:0;transform:translateY(12px);
+    pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease, border-color .25s ease, color .25s ease;
+  }
+  #backToTop.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+  #backToTop:hover{border-color:var(--accent-dim);color:var(--accent);}
+
+  /* PHOTO TILT */
+  .photo-frame{transform-style:preserve-3d;will-change:transform;transition:transform .15s ease-out;}
+
+  /* CLICKABLE RECORDS */
+  .project, .tl-item{cursor:pointer;}
+  .project:focus-visible, .tl-item:focus-visible{outline:1px solid var(--accent);outline-offset:6px;}
+  .record-hint{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--accent-dim);margin-top:10px;
+    display:inline-flex;align-items:center;gap:6px;
+    opacity:0;transform:translateX(-4px);
+    transition:opacity .25s ease, transform .25s ease, color .25s ease;
+  }
+  .project:hover .record-hint, .tl-item:hover .record-hint{
+    opacity:1;transform:translateX(0);color:var(--accent);
+  }
+
+  /* DOSSIER MODAL */
+  #dossierOverlay{
+    position:fixed;inset:0;z-index:500;
+    background:rgba(6,8,12,0.82);
+    backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;visibility:hidden;
+    transition:opacity .3s ease, visibility .3s ease;
+  }
+  #dossierOverlay.open{opacity:1;visibility:visible;}
+  .dossier{
+    background:var(--surface);
+    border:1px solid var(--line);
+    max-width:640px;width:100%;
+    max-height:86vh;overflow-y:auto;
+    transform:translateY(24px) scale(0.98);
+    transition:transform .35s cubic-bezier(.2,.7,.3,1);
+  }
+  #dossierOverlay.open .dossier{transform:translateY(0) scale(1);}
+  .dossier-head{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    padding:24px 28px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:var(--surface);
+  }
+  .dossier-ref{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--accent-dim);letter-spacing:1px;text-transform:uppercase;
+    margin-bottom:8px;display:block;
+  }
+  .dossier-title{font-family:'Fraunces',serif;font-size:24px;font-weight:500;}
+  .dossier-meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-top:6px;}
+  .dossier-close{
+    background:none;border:1px solid var(--line);color:var(--muted);
+    width:32px;height:32px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;font-size:16px;line-height:1;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .dossier-close:hover{border-color:var(--accent-dim);color:var(--accent);}
+  .dossier-body{padding:24px 28px 28px;}
+  .dossier-section{margin-bottom:28px;}
+  .dossier-section:last-child{margin-bottom:0;}
+  .dossier-label{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;
+    margin-bottom:14px;display:flex;align-items:center;gap:8px;
+  }
+  .dossier-label::after{content:'';flex:1;height:1px;background:var(--line);}
+  .doc-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .doc-photo{border:1px solid var(--line);background:var(--bg);}
+  .doc-photo img{width:100%;height:88px;object-fit:cover;display:block;filter:grayscale(30%);}
+  .doc-photo span{
+    display:block;padding:6px 8px;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);
+  }
+  .cert-card{
+    display:flex;gap:16px;align-items:center;
+    border:1px solid var(--line);padding:14px 16px;
+    background:var(--bg);
+  }
+  .cert-badge{
+    width:44px;height:44px;border-radius:50%;
+    border:1.5px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--accent);font-size:18px;flex-shrink:0;
+  }
+  .cert-info .cert-title{font-size:14px;color:var(--text);margin-bottom:3px;}
+  .cert-info .cert-issuer{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);}
+  .identity-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border:1px solid var(--line);
+  }
+  .identity-cell{padding:12px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);}
+  .identity-cell:nth-child(2n){border-right:none;}
+  .identity-cell:nth-last-child(-n+2){border-bottom:none;}
+  .identity-cell .id-lbl{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:4px;
+  }
+  .identity-cell .id-val{font-size:13px;color:var(--text);}
+  .identity-cell .id-val.verified{color:var(--accent);}
+
+  @media(max-width:520px){
+    .doc-photos{grid-template-columns:1fr 1fr;}
+    .identity-grid{grid-template-columns:1fr;}
+    .identity-cell{border-right:none;}
+    .identity-cell:nth-last-child(-n+2){border-bottom:1px solid var(--line);}
+    .identity-cell:last-child{border-bottom:none;}
+    .dossier-head{padding:20px;}
+    .dossier-body{padding:20px;}
+  }
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    background:rgba(11,14,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;}
+  .logo{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--accent);letter-spacing:0.5px;}
+  .navlinks{display:flex;gap:36px;font-size:14px;color:var(--muted);}
+  .navlinks a{transition:color .25s ease;position:relative;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--text);}
+  .navlinks a:focus-visible{outline:1px solid var(--accent);outline-offset:4px;}
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;border:none;cursor:pointer;
+    padding:8px;
+  }
+  .nav-toggle span{
+    width:20px;height:1.5px;background:var(--text);
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .nav-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  .mobile-menu{
+    display:none;
+    position:fixed;top:72px;left:0;right:0;z-index:199;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    padding:8px 20px 20px;
+    transform:translateY(-8px);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .mobile-menu.open{opacity:1;transform:translateY(0);pointer-events:auto;}
+  .mobile-menu a{
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:15px;color:var(--muted);
+  }
+  .mobile-menu a:last-child{border-bottom:none;}
+  .mobile-menu a:hover{color:var(--accent);}
+
+  /* HERO */
+  header.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    padding-top:128px;
+    padding-bottom:48px;
+  }
+  header.hero::before{
+    content:'';
+    position:absolute;
+    top:0;right:-10%;
+    width:60%;height:100%;
+    background:radial-gradient(ellipse at top right, rgba(201,169,97,0.08), transparent 60%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--accent);
+    font-size:13px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    margin-bottom:24px;
+    display:inline-flex;align-items:center;gap:10px;
+    opacity:0;
+    animation:rise .7s ease forwards;
+  }
+  .eyebrow::before{
+    content:'';
+    width:24px;height:1px;
+    background:var(--accent-dim);
+    display:inline-block;
+  }
+  h1.name{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(40px,7vw,80px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    max-width:800px;
+    opacity:0;
+    animation:rise .7s ease .1s forwards;
+  }
+  h1.name em{
+    font-style:italic;
+    color:var(--accent);
+    font-weight:300;
+  }
+  .em-code{
+    font-family:'IBM Plex Mono',monospace;
+    font-style:normal!important;
+    font-weight:500!important;
+    font-size:0.62em;
+    color:var(--accent)!important;
+    letter-spacing:0.5px;
+  }
+  .em-angka{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    color:var(--accent)!important;
+    font-weight:500!important;
+    font-variant-numeric:tabular-nums;
+  }
+  .bridge-amp{
+    display:inline-block;
+    color:var(--slate);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.55em;
+    font-style:normal;
+    vertical-align:middle;
+    margin:0 8px;
+  }
+  .signature-line{
+    margin-top:26px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:16px;
+    color:var(--muted);
+    border-left:2px solid var(--accent-dim);
+    padding-left:16px;
+    max-width:560px;
+    opacity:0;
+    animation:rise .7s ease .25s forwards;
+  }
+  .signature-line .kw{color:var(--slate);}
+  .signature-line .fn{color:var(--accent);}
+  .hero-desc{
+    margin-top:22px;
+    color:var(--muted);
+    max-width:460px;
+    font-size:17px;
+    line-height:1.7;
+    opacity:0;
+    animation:rise .7s ease .35s forwards;
+  }
+  .hero-cta{
+    margin-top:36px;
+    display:flex;align-items:center;gap:28px;flex-wrap:wrap;
+    opacity:0;
+    animation:rise .7s ease .45s forwards;
+  }
+  .cta-link{
+    font-family:'Inter',sans-serif;font-size:14px;font-weight:500;
+  }
+  .cta-primary{
+    padding:12px 22px;
+    border:1px solid var(--line);
+    color:var(--text);
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .cta-primary:hover{border-color:var(--accent-dim);color:var(--accent);}
+  .cta-secondary{
+    color:var(--muted);
+    padding-bottom:2px;
+    border-bottom:1px solid transparent;
+    transition:color .25s ease, border-color .25s ease;
+  }
+  .cta-secondary:hover{color:var(--accent);border-color:var(--accent-dim);}
+  .calc-line{
+    margin-top:22px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--muted);
+    min-height:20px;
+  }
+  .calc-text{color:var(--accent);}
+  .calc-cursor{
+    color:var(--accent);
+    animation:blinkCursor 1s step-end infinite;
+  }
+  @keyframes blinkCursor{ 50%{ opacity:0; } }
+  @media (prefers-reduced-motion: reduce){
+    .calc-cursor{animation:none;}
+  }
+  .hero-actions{
+    display:inline-flex;
+    border:1px solid var(--line);
+    width:fit-content;
+  }
+  .action-item{
+    display:flex;align-items:center;gap:12px;
+    padding:16px 24px;
+    position:relative;overflow:hidden;
+    font-family:'Inter',sans-serif;font-size:14px;font-weight:500;
+    color:var(--text);
+    transition:color .35s ease;
+  }
+  .action-item:first-child{border-right:1px solid var(--line);}
+  .action-item::before{
+    content:'';position:absolute;inset:0;
+    background:var(--accent);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .35s cubic-bezier(.2,.7,.3,1);
+    z-index:0;
+  }
+  .action-item:hover::before{transform:scaleX(1);}
+  .action-item:hover{color:var(--bg);}
+  .action-no, .action-label, .action-arrow{position:relative;z-index:1;}
+  .action-no{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--accent-dim);
+    transition:color .35s ease;
+  }
+  .action-item:hover .action-no{color:var(--bg);opacity:0.75;}
+  .action-arrow{
+    color:var(--accent);
+    transition:transform .3s ease, color .35s ease;
+  }
+  .action-item:hover .action-arrow{transform:translateX(4px);color:var(--bg);}
+
+  .scroll-cue{
+    position:absolute;left:50%;bottom:36px;
+    transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    opacity:0;animation:rise .7s ease .8s forwards;
+  }
+  .scroll-cue span{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    color:var(--muted);letter-spacing:2px;text-transform:uppercase;
+  }
+  .scroll-cue-line{
+    width:1px;height:32px;
+    background:linear-gradient(var(--accent-dim), transparent);
+    position:relative;
+    overflow:hidden;
+  }
+  .scroll-cue-line::before{
+    content:'';position:absolute;left:0;top:-100%;
+    width:100%;height:100%;
+    background:linear-gradient(var(--accent), transparent);
+    animation:scrollCueMove 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollCueMove{
+    0%{top:-100%;}
+    60%{top:100%;}
+    100%{top:100%;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .scroll-cue-line::before{animation:none;display:none;}
+  }
+  @media(max-width:760px){
+    .scroll-cue{display:none;}
+  }
+
+  /* HERO LAYOUT + PHOTO */
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1fr 180px;
+    gap:40px;
+    align-items:start;
+  }
+  .photo-col{
+    display:flex;flex-direction:column;align-items:center;gap:16px;
+    opacity:0;animation:rise .7s ease .2s forwards;
+    padding-top:14px;
+    perspective:600px;
+  }
+  .photo-stack{
+    position:relative;
+    width:150px;height:180px;
+  }
+  .photo-stack::before,
+  .photo-stack::after{
+    content:'';
+    position:absolute;inset:0;
+    background:var(--surface);
+    border:1px solid var(--line);
+    clip-path:polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
+  }
+  .photo-stack::before{transform:rotate(-7deg);z-index:1;}
+  .photo-stack::after{transform:rotate(5deg);z-index:1;}
+  .photo-frame{
+    width:100%;height:100%;
+    position:relative;z-index:2;
+    border:1px solid var(--accent-dim);
+    background:var(--surface);
+    padding:6px;
+    transform:rotate(-2deg);
+    clip-path:polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
+    box-shadow:0 14px 28px -12px rgba(0,0,0,0.6);
+  }
+  .photo-frame::before{
+    content:'';position:absolute;inset:0;
+    border:1px solid var(--accent-dim);
+    opacity:0.5;
+    margin:4px;
+    clip-path:polygon(0 0, 100% 0, 100% 86%, 86% 100%, 0 100%);
+    pointer-events:none;
+  }
+  .photo-frame img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(35%) contrast(1.05);
+    display:block;
+    clip-path:polygon(0 0, 100% 0, 100% 84%, 84% 100%, 0 100%);
+  }
+  .photo-clip{
+    position:absolute;top:-14px;left:50%;
+    transform:translateX(-50%) rotate(-3deg);
+    width:34px;height:20px;
+    background:linear-gradient(160deg, var(--accent), var(--accent-dim));
+    z-index:3;
+    box-shadow:0 4px 10px -4px rgba(0,0,0,0.6);
+  }
+  .photo-clip::before{
+    content:'';position:absolute;
+    left:50%;top:50%;
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--bg);
+    transform:translate(-50%,-50%);
+  }
+  .photo-caption{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;color:var(--muted);
+    display:flex;justify-content:space-between;width:150px;
+    padding:0 2px;
+  }
+  .photo-caption .no{color:var(--accent-dim);}
+  .photo-name{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--text);margin-bottom:2px;text-align:center;
+  }
+
+  /* LEDGER / BALANCE STRIP */
+  .ledger-strip{
+    margin-top:44px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    opacity:0;animation:rise .7s ease .55s forwards;
+    transition:border-color .3s ease;
+  }
+  .ledger-strip:hover{border-color:var(--accent-dim);}
+  .ledger-head{
+    display:flex;justify-content:space-between;
+    padding:10px 20px;
+    border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:1px;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .ledger-rows{display:grid;grid-template-columns:repeat(3,1fr);}
+  .ledger-cell{
+    padding:18px 20px;
+    text-align:center;
+    position:relative;
+  }
+  .ledger-cell:not(:last-child)::after{
+    content:'';
+    position:absolute;
+    right:0;top:50%;
+    transform:translateY(-50%);
+    width:1px;height:60%;
+    background:var(--line);
+  }
+  .ledger-cell .val{
+    font-family:'Fraunces',serif;font-size:26px;color:var(--text);
+    display:block;
+  }
+  .ledger-cell .lbl{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:1px;margin-top:4px;display:block;
+  }
+
+  @keyframes rise{
+    from{opacity:0;transform:translateY(16px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* SECTION SHARED */
+  section{padding:120px 0;border-top:1px solid var(--line);}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:56px;
+    gap:24px;flex-wrap:wrap;
+  }
+  .section-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--accent);
+    letter-spacing:2px;text-transform:uppercase;
+    margin-bottom:12px;display:block;
+  }
+  h2{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(22px,2.6vw,30px);
+    letter-spacing:-0.01em;
+  }
+  .section-note{color:var(--muted);font-size:14px;max-width:280px;text-align:right;}
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:64px;
+  }
+  .about-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--accent-dim);letter-spacing:1.5px;
+    display:block;margin-bottom:18px;
+  }
+  .about-lead{
+    font-family:'Fraunces',serif;font-weight:500;font-style:italic;
+    font-size:clamp(19px,2.4vw,23px)!important;
+    color:var(--text)!important;
+    line-height:1.5!important;
+    margin-bottom:26px!important;
+    padding-bottom:26px;
+    border-bottom:1px solid var(--line);
+  }
+  .about-lead em{color:var(--accent);font-style:italic;}
+  .about-grid p{color:var(--muted);margin-bottom:18px;font-size:16px;line-height:1.75;}
+  .about-grid p strong{color:var(--text);font-weight:500;}
+  .about-text{position:relative;padding-bottom:20px;}
+
+  .stack-card{
+    border:1px solid var(--line);
+    background:var(--surface);
+    align-self:start;
+    transition:border-color .3s ease;
+  }
+  .stack-card:hover{border-color:var(--accent-dim);}
+  .stack-card-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 20px;border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);
+  }
+  .stack-list{display:flex;flex-direction:column;gap:0;padding:6px 20px 4px;}
+  .stack-row{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 0;border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:13px;
+    transition:padding-left .25s ease;
+  }
+  .stack-row:last-child{border-bottom:none;}
+  .stack-row:hover{padding-left:6px;}
+  .stack-dot{
+    width:5px;height:5px;border-radius:50%;
+    background:var(--accent-dim);flex-shrink:0;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .stack-row:hover .stack-dot{background:var(--accent);transform:scale(1.3);}
+  .stack-cat{color:var(--muted);flex-shrink:0;width:76px;}
+  .stack-val{color:var(--text);text-align:right;flex:1;}
+
+  @media(max-width:760px){
+    .stack-cat{width:64px;}
+  }
+
+  /* PROJECTS */
+  .projects{display:flex;flex-direction:column;}
+  .project{
+    display:grid;grid-template-columns:80px 1fr;gap:28px;
+    align-items:start;
+    padding:36px 0 36px 16px;
+    border-bottom:1px solid var(--line);
+    border-left:2px solid transparent;
+    transition:padding-left .3s ease, border-color .3s ease;
+  }
+  .project:hover{padding-left:28px;border-left-color:var(--accent);}
+  .project:last-child{border-bottom:none;}
+  .project-year{font-family:'IBM Plex Mono',monospace;color:var(--accent-dim);font-size:14px;padding-top:4px;transition:color .3s ease;}
+  .project:hover .project-year{color:var(--accent);}
+  .project-title{
+    font-family:'Fraunces',serif;font-size:24px;font-weight:500;margin-bottom:10px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .project-title a{transition:color .2s ease;}
+  .project-title a:hover{color:var(--accent);}
+  .project-desc{color:var(--muted);font-size:15px;max-width:520px;margin-bottom:14px;}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--slate);border:1px solid var(--line);
+    padding:4px 10px;border-radius:2px;
+  }
+
+  /* SKILL STATS */
+  .skill-stats{
+    margin-top:64px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    transition:border-color .3s ease;
+  }
+  .skill-stats:hover{border-color:var(--accent-dim);}
+  .skill-stats-head{
+    display:flex;justify-content:space-between;
+    padding:14px 24px;border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);
+  }
+  .skill-rows{padding:26px 24px 30px;display:flex;flex-direction:column;gap:22px;}
+  .skill-row-top{
+    display:flex;justify-content:space-between;
+    font-size:14px;color:var(--text);margin-bottom:9px;
+  }
+  .skill-pct{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);}
+  .skill-bar-track{height:4px;background:var(--line);position:relative;overflow:hidden;}
+  .skill-bar-fill{
+    height:100%;width:0%;
+    background:linear-gradient(90deg, var(--accent-dim), var(--accent));
+    transition:width 1.1s cubic-bezier(.2,.7,.3,1);
+  }
+
+
+  /* EXPERIENCE */
+  .timeline{position:relative;padding-left:32px;}
+  .timeline::before{
+    content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;
+    background:var(--line);
+  }
+  .tl-item{
+    position:relative;padding:4px 0 44px 16px;
+    border-left:2px solid transparent;
+    transition:padding-left .3s ease, border-color .3s ease;
+  }
+  .tl-item:hover{padding-left:28px;border-left-color:var(--accent);}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';position:absolute;left:-37px;top:9px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--accent);
+    transition:background .2s ease;
+  }
+  .tl-item.is-open::before{background:var(--accent);}
+  .tl-role{font-size:17px;font-weight:600;margin-bottom:4px;transition:color .3s ease;}
+  .tl-item:hover .tl-role{color:var(--accent);}
+  .tl-meta{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent-dim);margin-bottom:10px;}
+  .tl-desc{color:var(--muted);font-size:15px;max-width:560px;}
+
+  /* CONTACT */
+  .contact-inner{
+    display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  }
+  .contact-inner h2{max-width:600px;}
+  .contact-sub{color:var(--muted);font-size:15px;max-width:480px;margin-top:10px;margin-bottom:44px;}
+
+  .contact-channels{display:flex;flex-direction:column;gap:0;width:100%;max-width:460px;}
+  .channel-row{
+    display:flex;align-items:center;gap:14px;
+    padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .channel-row:first-child{padding-top:0;}
+  .channel-icon{
+    width:36px;height:36px;flex-shrink:0;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--accent);
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .channel-row:hover .channel-icon{border-color:var(--accent-dim);transform:translateY(-2px);}
+  .channel-icon svg{width:16px;height:16px;}
+  .channel-body{flex:1;min-width:0;}
+  .channel-label{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:1.5px;margin-bottom:3px;display:block;
+  }
+  .channel-value{font-size:14px;color:var(--text);word-break:break-all;}
+  .channel-value a{transition:color .2s ease;}
+  .channel-value a:hover{color:var(--accent);}
+  .copy-btn{
+    background:none;border:1px solid var(--line);color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    padding:6px 10px;cursor:pointer;flex-shrink:0;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .copy-btn:hover{border-color:var(--accent-dim);color:var(--accent);}
+  .copy-btn.copied{color:var(--accent);border-color:var(--accent);}
+
+  /* mini balance note under channels */
+  .contact-note{
+    margin-top:28px;
+    border-left:2px solid var(--accent-dim);
+    padding-left:14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--muted);
+    line-height:1.7;
+  }
+  .contact-note .kw{color:var(--slate);}
+  .contact-note .fn{color:var(--accent);}
+
+  footer{
+    position:relative;
+    padding:36px 0 32px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;
+  }
+  footer::before{
+    content:'';
+    position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg, transparent, var(--line) 15%, var(--accent-dim) 50%, var(--line) 85%, transparent);
+  }
+  .footer-links{display:flex;gap:22px;}
+  .footer-links a{color:var(--muted);position:relative;padding-bottom:3px;transition:color .25s ease;}
+  .footer-links a::after{
+    content:'';position:absolute;left:0;bottom:0;
+    width:100%;height:1px;background:var(--accent);
+    transform:scaleX(0);transform-origin:right;
+    transition:transform .25s ease;
+  }
+  .footer-links a:hover{color:var(--accent);}
+  .footer-links a:hover::after{transform:scaleX(1);transform-origin:left;}
+  .footer-eof{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--accent-dim);text-align:center;
+    padding-top:14px;border-top:1px solid var(--line);
+  }
+  .footer-eof .kw{color:var(--slate);}
+  .footer-eof .fn{color:var(--accent);}
+
+  /* FEEDBACK FORM */
+  .feedback-form{max-width:520px;display:flex;flex-direction:column;gap:20px;}
+  .feedback-row{display:flex;flex-direction:column;gap:8px;}
+  .feedback-row label{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--accent-dim);letter-spacing:0.5px;text-transform:uppercase;
+  }
+  .feedback-row input, .feedback-row textarea{
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--text);
+    font-family:'Inter',sans-serif;font-size:14px;
+    padding:12px 14px;
+    resize:vertical;
+    transition:border-color .25s ease;
+  }
+  .feedback-row input:focus, .feedback-row textarea:focus{
+    outline:none;border-color:var(--accent-dim);
+  }
+  .feedback-checkbox{
+    display:flex;align-items:flex-start;gap:10px;
+    font-size:13px;color:var(--muted);
+    cursor:pointer;user-select:none;
+    margin-top:-6px;
+  }
+  .feedback-checkbox input{
+    margin-top:3px;flex-shrink:0;
+    width:16px;height:16px;accent-color:var(--accent);
+    cursor:pointer;
+  }
+  .feedback-form .cta-primary{
+    align-self:flex-start;
+    background:none;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+  }
+  .feedback-note{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--accent);min-height:16px;
+  }
+  .feedback-wall{
+    max-width:520px;margin-top:36px;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .feedback-wall-label{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--accent-dim);letter-spacing:1.5px;text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;
+  }
+  .feedback-wall-label::after{content:'';flex:1;height:1px;background:var(--line);}
+  .feedback-empty{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);
+  }
+  .feedback-item{
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:14px 16px;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .feedback-item-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  }
+  .feedback-item-name{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--accent);letter-spacing:0.5px;
+  }
+  .feedback-item-time{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);
+    white-space:nowrap;
+  }
+  .feedback-item-msg{font-size:14px;color:var(--text);white-space:pre-wrap;}
+
+  /* OPENING / INTRO SCREEN */
+  #intro{
+    position:fixed;inset:0;z-index:1000;
+    background:var(--bg);
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    padding:24px;
+    text-align:center;
+    transition:opacity .6s ease, visibility .6s ease;
+  }
+  #intro.hide{opacity:0;visibility:hidden;pointer-events:none;}
+  body.locked{overflow:hidden;}
+  .intro-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent-dim);margin-bottom:18px;
+    opacity:0;animation:rise .6s ease .1s forwards;
+  }
+  .intro-name{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(34px,6vw,56px);
+    line-height:1.15;
+    color:var(--text);text-align:center;
+    opacity:0;animation:rise .6s ease .25s forwards;
+  }
+  .intro-name em{font-style:italic;color:var(--accent);font-weight:300;}
+  .intro-ledger{
+    margin-top:28px;width:min(260px,72vw);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--muted);
+    opacity:0;animation:rise .6s ease .4s forwards;
+  }
+  .intro-ledger-label{display:flex;justify-content:space-between;margin-bottom:8px;}
+  .intro-ledger-label .pct{color:var(--accent);}
+  .intro-bar{
+    height:2px;width:100%;background:var(--line);position:relative;overflow:hidden;
+  }
+  .intro-bar-fill{
+    position:absolute;left:0;top:0;bottom:0;width:0%;
+    background:var(--accent);
+    transition:width .1s linear;
+  }
+  .intro-hint{
+    margin-top:26px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--accent-dim);letter-spacing:1px;
+    opacity:0;
+  }
+  .intro-hint.show{animation:rise .5s ease forwards;}
+
+  @media (prefers-reduced-motion: reduce){
+    #intro{transition:none;}
+  }
+
+  /* ================= LAPTOP / DESKTOP REFINEMENTS ================= */
+  /* Scoped to min-width so mobile styles above/below remain untouched */
+  @media(min-width:1025px){
+    .wrap{max-width:1180px;padding:0 40px;}
+
+    header.hero{padding-top:150px;padding-bottom:56px;}
+    .hero-inner{grid-template-columns:1fr 260px;gap:64px;}
+    h1.name{font-size:clamp(52px,6vw,88px);}
+    .hero-desc{max-width:500px;}
+
+    .photo-col{padding-top:10px;}
+    .photo-stack{width:200px;height:240px;}
+    .photo-caption{width:200px;}
+    .photo-clip{width:40px;height:22px;}
+
+    .ledger-strip{margin-top:52px;}
+    .ledger-cell{padding:22px 26px;}
+    .ledger-cell .val{font-size:30px;}
+
+    section{padding:140px 0;}
+    .section-head{margin-bottom:64px;}
+
+    .about-grid{gap:80px;}
+    .about-grid p{font-size:17px;}
+
+    .skill-stats{margin-top:72px;}
+    .skill-rows{padding:30px 28px 34px;gap:26px;}
+
+    .project{padding:42px 0;gap:36px;}
+    .project-title{font-size:26px;}
+    .project-desc{font-size:15.5px;max-width:600px;}
+
+    .timeline{padding-left:36px;}
+    .tl-item::before{left:-41px;}
+    .tl-item{padding-bottom:50px;}
+
+    .contact-channels{max-width:500px;}
+  }
+
+  @media(max-width:760px){
+    .wrap{padding:0 20px;}
+    section{padding:80px 0;}
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .project{grid-template-columns:1fr;gap:10px;padding:28px 0 28px 16px;}
+    .skill-stats{margin-top:44px;}
+    .skill-stats-head{padding:12px 18px;font-size:10px;}
+    .skill-rows{padding:20px 18px 24px;gap:20px;}
+    .navlinks{display:none;}
+    .nav-toggle{display:flex;}
+    .mobile-menu{display:flex;}
+    .section-note{display:none;}
+    .section-head{margin-bottom:36px;}
+    footer .wrap > div:first-child{flex-direction:column;gap:12px;text-align:center;}
+    header.hero{min-height:auto;padding:110px 0 60px;}
+    .hero-inner{grid-template-columns:1fr;gap:28px;}
+    .photo-col{order:-1;align-items:flex-start;}
+    .photo-stack,.photo-caption{width:120px;max-width:120px;}
+    .photo-stack{height:144px;}
+    .eyebrow{font-size:11px;letter-spacing:1.5px;}
+    .ledger-strip{margin-top:32px;}
+    .ledger-head{padding:9px 16px;font-size:11px;}
+    .ledger-rows{grid-template-columns:1fr;}
+    .ledger-cell{border-right:none;border-bottom:1px solid var(--line);padding:14px 16px;}
+    .ledger-cell:last-child{border-bottom:none;}
+    .ledger-cell .val{font-size:22px;}
+    .timeline{padding-left:24px;}
+    .tl-item::before{left:-29px;}
+    .hero-actions{width:100%;}
+    .action-item{flex:1;padding:14px 14px;font-size:13px;}
+    .action-item:hover .action-arrow{transform:translateX(2px);}
+  }
+
+  @media(max-width:420px){
+    h1.name{font-size:clamp(28px,8vw,36px);}
+    .hero-desc{font-size:14px;}
+    .signature-line{font-size:12.5px;padding-left:12px;}
+    .photo-stack,.photo-caption{width:96px;max-width:96px;}
+    .photo-stack{height:116px;}
+    .intro-eyebrow{font-size:10.5px;letter-spacing:2px;}
+    .intro-name{font-size:clamp(26px,9vw,34px);}
+    .intro-ledger{width:80vw;margin-top:22px;}
+    .intro-hint{font-size:10px;}
+  }
+</style>
+<!-- Firebase (untuk wall "Saran & Kritik" yang tersimpan bersama, terlihat dari browser/HP manapun) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</head>
+<body class="locked">
+
+<div id="intro">
+  <span class="intro-eyebrow">Komputerisasi Akuntansi · Portofolio</span>
+  <h1 class="intro-name">Claura Sita <em>Ramdiny</em></h1>
+  <div class="intro-ledger">
+    <div class="intro-ledger-label"><span>Menyusun laporan…</span><span class="pct" id="introPct">0%</span></div>
+    <div class="intro-bar"><div class="intro-bar-fill" id="introBar"></div></div>
+  </div>
+  <span class="intro-hint" id="introHint">Klik di mana saja untuk masuk</span>
+</div>
+
+<div id="scrollProgress"></div>
+
+<button id="backToTop" aria-label="Kembali ke atas">↑ Kembali ke atas</button>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">claura.dev</a>
+    <div class="navlinks">
+      <a href="#about">Tentang</a>
+      <a href="#projects">Proyek</a>
+      <a href="#experience">Pengalaman</a>
+      <a href="#contact">Kontak</a>
+      <a href="#feedback">Masukan</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">Tentang</a>
+    <a href="#projects">Proyek</a>
+    <a href="#experience">Pengalaman</a>
+    <a href="#contact">Kontak</a>
+    <a href="#feedback">Masukan</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Software Developer · Komputerisasi Akuntansi · Jakarta, ID</span>
+        <h1 class="name">Claura Sita Ramdiny<br>menjembatani <span style="white-space:nowrap;display:inline-block;"><em class="em-code">&lt;kode/&gt;</em><span class="bridge-amp">&amp;</span><em class="em-angka">angka</em></span>.</h1>
+        <div class="signature-line"><span class="kw">if</span> (<span class="fn">debit</span> === kredit) { <span class="kw">return</span> "balance"; }</div>
+        <p class="hero-desc">Developer sistem informasi &amp; akuntansi — presisi seperti neraca yang balance.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="cta-link cta-primary">Lihat Proyek</a>
+          <a href="#contact" class="cta-link cta-secondary">Hubungi Saya →</a>
+        </div>
+        <div class="calc-line"><span class="calc-text" id="calcText"></span><span class="calc-cursor">|</span></div>
+      </div>
+      <div class="photo-col">
+        <span class="photo-name">Claura Sita Ramdiny</span>
+        <div class="photo-stack">
+          <div class="photo-clip"></div>
+          <div class="photo-frame">
+            <img src="https://github.com/sitaramdinyc-code/Portofolio-Kuliah-Claura/blob/main/WhatsApp%20Image%202026-07-04%20at%2022.16.54.jpeg?raw=true" alt="Foto profil Claura Sita Ramdiny">
+          </div>
+        </div>
+        <div class="photo-caption"><span class="no">No. 001</span><span>Foto Profil</span></div>
+      </div>
+    </div>
+
+    <div class="ledger-strip">
+      <div class="ledger-head"><span>Neraca Singkat</span><span>Per 2026</span></div>
+      <div class="ledger-rows">
+        <div class="ledger-cell"><span class="val" data-count="12" data-suffix="+">0</span><span class="lbl">Proyek Selesai</span></div>
+        <div class="ledger-cell"><span class="val" data-count="5" data-suffix="">0</span><span class="lbl">Tahun Pengalaman</span></div>
+        <div class="ledger-cell"><span class="val" data-count="100" data-suffix="%">0</span><span class="lbl">Laporan Balance</span></div>
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-cue" aria-label="Gulir ke bawah">
+    <span>Scroll</span>
+    <div class="scroll-cue-line"></div>
+  </a>
+</header>
+
+<section id="about" style="position:relative;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-label">Tentang</span>
+        <h2>Cara saya bekerja</h2>
+      </div>
+      <p class="section-note">Detail lebih dalam soal latar belakang dan cara berpikir saya.</p>
+    </div>
+    <div class="about-grid" style="position:relative;">
+      <div class="reveal about-text">
+        <span class="about-tag">// Profil</span>
+        <p class="about-lead">Saya percaya kode yang baik itu seperti <em>pembukuan yang rapi</em> — sistematis, teliti, dan selalu balance.</p>
+        <p>Latar belakang saya adalah <strong>Komputerisasi Akuntansi</strong> — perpaduan logika pemrograman dan prinsip akuntansi, membuat saya terbiasa berpikir sistematis dan teliti.</p>
+        <p>Fokus saya membangun <strong>sistem informasi dan aplikasi keuangan</strong>: pencatatan transaksi, rekonsiliasi otomatis, hingga pelaporan yang akurat dan mudah diaudit.</p>
+        <div class="stamp" id="stamp" style="bottom:-12px;right:0;">
+          <span class="stamp-check">✓</span>
+          <span class="stamp-text">Balanced<br>&amp; Verified</span>
+        </div>
+      </div>
+      <div class="stack-card reveal">
+        <div class="stack-card-head"><span>Tumpukan Teknologi</span><span>2026</span></div>
+        <div class="stack-list">
+          <div class="stack-row"><span class="stack-dot"></span><span class="stack-cat">Bahasa</span><span class="stack-val">TypeScript, Go, Python</span></div>
+          <div class="stack-row"><span class="stack-dot"></span><span class="stack-cat">Frontend</span><span class="stack-val">React, Next.js, Tailwind</span></div>
+          <div class="stack-row"><span class="stack-dot"></span><span class="stack-cat">Backend</span><span class="stack-val">Node.js, PostgreSQL, Redis</span></div>
+          <div class="stack-row"><span class="stack-dot"></span><span class="stack-cat">Akuntansi</span><span class="stack-val">Accurate, Zahir, MYOB, Excel</span></div>
+          <div class="stack-row"><span class="stack-dot"></span><span class="stack-cat">Lainnya</span><span class="stack-val">Docker, AWS, Figma</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-stats reveal">
+      <div class="skill-stats-head"><span>Statistik Keahlian</span><span>Tingkat Penguasaan</span></div>
+      <div class="skill-rows">
+        <div class="skill-row">
+          <div class="skill-row-top"><span>React / Next.js</span><span class="skill-pct" data-target="90">0%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row-top"><span>Node.js &amp; Backend</span><span class="skill-pct" data-target="85">0%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row-top"><span>Sistem Informasi Akuntansi</span><span class="skill-pct" data-target="88">0%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row-top"><span>Database &amp; SQL</span><span class="skill-pct" data-target="82">0%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row-top"><span>UI/UX &amp; Design System</span><span class="skill-pct" data-target="75">0%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-label">Proyek</span>
+        <h2>Pekerjaan terpilih</h2>
+      </div>
+      <p class="section-note">Beberapa proyek yang mencerminkan cara saya menyelesaikan masalah.</p>
+    </div>
+    <div class="projects reveal-stagger">
+      <div class="project" data-record="proj-1" tabindex="0" role="button" aria-haspopup="dialog">
+        <span class="project-year">2025</span>
+        <div>
+          <div class="project-title">Ledgerly — Platform keuangan UMKM</div>
+          <p class="project-desc">Aplikasi pembukuan real-time untuk UMKM dengan sinkronisasi multi-perangkat dan laporan otomatis. Menangani 40rb+ transaksi harian.</p>
+          <div class="tags"><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span></div>
+          <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+        </div>
+      </div>
+      <div class="project" data-record="proj-2" tabindex="0" role="button" aria-haspopup="dialog">
+        <span class="project-year">2024</span>
+        <div>
+          <div class="project-title">SIAKU — Sistem Informasi Akuntansi Kampus</div>
+          <p class="project-desc">Sistem pencatatan jurnal umum, buku besar, hingga laporan laba rugi otomatis untuk unit usaha kampus, lengkap dengan validasi debit-kredit real-time.</p>
+          <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">Akuntansi</span></div>
+          <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+        </div>
+      </div>
+      <div class="project" data-record="proj-3" tabindex="0" role="button" aria-haspopup="dialog">
+        <span class="project-year">2024</span>
+        <div>
+          <div class="project-title">Rute — Optimasi pengiriman logistik</div>
+          <p class="project-desc">Sistem perencanaan rute untuk armada pengiriman, memangkas waktu tempuh rata-rata sebesar 23% lewat algoritma clustering kustom.</p>
+          <div class="tags"><span class="tag">Go</span><span class="tag">Redis</span><span class="tag">React</span></div>
+          <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+        </div>
+      </div>
+      <div class="project" data-record="proj-4" tabindex="0" role="button" aria-haspopup="dialog">
+        <span class="project-year">2023</span>
+        <div>
+          <div class="project-title">Studio Kit — Design system internal</div>
+          <p class="project-desc">Library komponen dan token desain yang dipakai lintas 6 tim produk, mempercepat proses build fitur baru secara signifikan.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Storybook</span><span class="tag">Figma</span></div>
+          <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+        </div>
+      </div>
+      <div class="project" data-record="proj-5" tabindex="0" role="button" aria-haspopup="dialog">
+        <span class="project-year">2023</span>
+        <div>
+          <div class="project-title">Kasir Pro — Aplikasi POS Multi-Cabang</div>
+          <p class="project-desc">Sistem kasir dan inventori untuk retail multi-cabang dengan sinkronisasi stok real-time dan laporan penjualan konsolidasi.</p>
+          <div class="tags"><span class="tag">Vue.js</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+          <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+        </div>
+      </div>
+      <div class="project" data-record="proj-6" tabindex="0" role="button" aria-haspopup="dialog">
+        <span class="project-year">2022</span>
+        <div>
+          <div class="project-title">PayrollEase — Sistem Penggajian Otomatis</div>
+          <p class="project-desc">Aplikasi perhitungan gaji, pajak PPh 21, dan BPJS otomatis untuk perusahaan menengah, mengurangi waktu proses payroll dari 3 hari jadi 2 jam.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Akuntansi</span></div>
+          <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+        </div>
+      </div>
+      <div class="project" data-record="proj-7" tabindex="0" role="button" aria-haspopup="dialog">
+        <span class="project-year">2022</span>
+        <div>
+          <div class="project-title">Audita — Dashboard Audit Internal</div>
+          <p class="project-desc">Dashboard pemantauan temuan audit dan tindak lanjut untuk divisi internal audit, mempercepat pelaporan kepatuhan bulanan.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Express</span><span class="tag">PostgreSQL</span></div>
+          <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-label">Pengalaman</span>
+        <h2>Perjalanan karier</h2>
+      </div>
+    </div>
+    <div class="timeline reveal-stagger">
+      <div class="tl-item" data-record="exp-1" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="tl-role">Senior Software Developer</div>
+        <div class="tl-meta">PT Teknologi Nusantara · 2023 — Sekarang</div>
+        <div class="tl-desc">Memimpin pengembangan arsitektur backend baru dan membimbing 3 developer junior.</div>
+        <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+      </div>
+      <div class="tl-item" data-record="exp-2" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="tl-role">Full-Stack Developer</div>
+        <div class="tl-meta">Startup Rintisan XYZ · 2021 — 2023</div>
+        <div class="tl-desc">Membangun produk MVP dari nol hingga mencapai 50rb pengguna aktif bulanan.</div>
+        <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+      </div>
+      <div class="tl-item" data-record="exp-3" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="tl-role">Frontend Developer</div>
+        <div class="tl-meta">Agensi Digital ABC · 2019 — 2021</div>
+        <div class="tl-desc">Mengerjakan lebih dari 15 proyek website untuk klien di berbagai industri.</div>
+        <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+      </div>
+      <div class="tl-item" data-record="exp-4" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="tl-role">Junior Web Developer</div>
+        <div class="tl-meta">CV Solusi Digital · 2018 — 2019</div>
+        <div class="tl-desc">Mengembangkan dan memelihara website company profile untuk klien UMKM lokal.</div>
+        <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+      </div>
+      <div class="tl-item" data-record="exp-5" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="tl-role">Staf Akuntansi Paruh Waktu</div>
+        <div class="tl-meta">Koperasi Simpan Pinjam Sejahtera · 2017 — 2018</div>
+        <div class="tl-desc">Mengelola pencatatan transaksi harian dan rekonsiliasi kas anggota koperasi.</div>
+        <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+      </div>
+      <div class="tl-item" data-record="exp-6" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="tl-role">Asisten Laboratorium Komputer</div>
+        <div class="tl-meta">Kampus Politeknik · 2016 — 2017</div>
+        <div class="tl-desc">Membantu mahasiswa praktikum pemrograman dasar dan pengelolaan software akuntansi.</div>
+        <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+      </div>
+      <div class="tl-item" data-record="exp-7" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="tl-role">Magang Administrasi Keuangan</div>
+        <div class="tl-meta">PT Mitra Sejahtera · 2015 — 2016</div>
+        <div class="tl-desc">Membantu proses input data keuangan dan penyusunan laporan bulanan sederhana.</div>
+        <span class="record-hint">📁 Lihat berkas verifikasi →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-inner reveal">
+    <span class="section-label">Kontak</span>
+    <h2>Punya proyek menarik? Mari bicara.</h2>
+    <p class="contact-sub">Hubungi langsung lewat kanal berikut — biasanya saya balas dalam 1x24 jam.</p>
+
+    <div class="contact-channels">
+      <div class="channel-row">
+        <div class="channel-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l9 7 9-7"/><rect x="3" y="4" width="18" height="16" rx="1.5"/></svg>
+        </div>
+        <div class="channel-body">
+          <span class="channel-label">Email</span>
+          <div class="channel-value"><a href="mailto:hello@claura.dev" id="emailLink">hello@claura.dev</a></div>
+        </div>
+        <button class="copy-btn" id="copyEmailBtn" type="button">Salin</button>
+      </div>
+      <div class="channel-row">
+        <div class="channel-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-4 0v6h-4v-6a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="1.6"/></svg>
+        </div>
+        <div class="channel-body">
+          <span class="channel-label">LinkedIn</span>
+          <div class="channel-value"><a href="https://linkedin.com/in/claurasitaramdiny" target="_blank" rel="noopener">linkedin.com/in/claurasitaramdiny</a></div>
+        </div>
+      </div>
+      <div class="channel-row">
+        <div class="channel-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        </div>
+        <div class="channel-body">
+          <span class="channel-label">GitHub</span>
+          <div class="channel-value"><a href="https://github.com/claurasitaramdiny" target="_blank" rel="noopener">github.com/claurasitaramdiny</a></div>
+        </div>
+      </div>
+      <div class="channel-row">
+        <div class="channel-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="channel-body">
+          <span class="channel-label">Instagram</span>
+          <div class="channel-value"><a href="https://instagram.com/claurasitaramdiny" target="_blank" rel="noopener">@claurasitaramdiny</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-note"><span class="kw">status</span>.<span class="fn">availability</span> = "terbuka untuk proyek baru";</div>
+  </div>
+</section>
+
+<section id="feedback" style="border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-label">Masukan</span>
+        <h2>Saran &amp; kritik</h2>
+      </div>
+      <p class="section-note">Dari siapapun — terbuka untuk semua masukan yang membangun.</p>
+    </div>
+    <form class="feedback-form reveal" id="feedbackForm">
+      <div class="feedback-row">
+        <label for="fbName">Nama (opsional)</label>
+        <input type="text" id="fbName" name="fbName" placeholder="Nama kamu">
+      </div>
+      <label class="feedback-checkbox">
+        <input type="checkbox" id="fbAnon">
+        <span>Sensor nama saya (tampil sebagai "Anonim" di daftar publik)</span>
+      </label>
+      <div class="feedback-row">
+        <label for="fbMessage">Pesan</label>
+        <textarea id="fbMessage" name="fbMessage" rows="4" placeholder="Tulis saran atau kritikmu di sini..." required></textarea>
+      </div>
+      <button type="submit" class="cta-link cta-primary">Kirim Masukan →</button>
+      <span class="feedback-note" id="feedbackNote"></span>
+    </form>
+    <div class="feedback-wall reveal">
+      <span class="feedback-wall-label">Masukan yang masuk</span>
+      <div id="feedbackList"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="reveal">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:18px;width:100%;">
+    <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+      <span>© 2026 Claura Sita Ramdiny</span>
+      <span>Dibuat dengan perhatian pada detail</span>
+    </div>
+    <div class="footer-eof">// end of file — <span class="fn">balance</span> = <span class="kw">true</span>;</div>
+  </div>
+</footer>
+
+
+
+<div id="dossierOverlay" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+  <div class="dossier">
+    <div class="dossier-head">
+      <div>
+        <span class="dossier-ref" id="dossierRef">No. Berkas —</span>
+        <div class="dossier-title" id="dossierTitle">—</div>
+        <div class="dossier-meta" id="dossierMeta">—</div>
+      </div>
+      <button class="dossier-close" id="dossierClose" aria-label="Tutup">✕</button>
+    </div>
+    <div class="dossier-body">
+      <div class="dossier-section">
+        <span class="dossier-label">Foto Dokumentasi Lapangan</span>
+        <div class="doc-photos" id="dossierPhotos"></div>
+      </div>
+      <div class="dossier-section">
+        <span class="dossier-label">Sertifikasi</span>
+        <div class="cert-card">
+          <div class="cert-badge">✓</div>
+          <div class="cert-info">
+            <div class="cert-title" id="dossierCertTitle">—</div>
+            <div class="cert-issuer" id="dossierCertIssuer">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="dossier-section">
+        <span class="dossier-label">Identitas Pelaksanaan</span>
+        <div class="identity-grid" id="dossierIdentity"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var navToggle = document.getElementById('navToggle');
+    var mobileMenu = document.getElementById('mobileMenu');
+
+    navToggle.addEventListener('click', function(){
+      var isOpen = mobileMenu.classList.toggle('open');
+      navToggle.classList.toggle('open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', function(){
+        mobileMenu.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
+
+<script>
+  (function(){
+    var intro = document.getElementById('intro');
+    var bar = document.getElementById('introBar');
+    var pct = document.getElementById('introPct');
+    var hint = document.getElementById('introHint');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function closeIntro(){
+      intro.classList.add('hide');
+      document.body.classList.remove('locked');
+      document.removeEventListener('click', closeIntro);
+      document.removeEventListener('keydown', closeIntro);
+      document.removeEventListener('touchstart', closeIntro);
+    }
+
+    if(reduced){
+      closeIntro();
+      return;
+    }
+
+    var progress = 0;
+    var timer = setInterval(function(){
+      progress += Math.random() * 18 + 6;
+      if(progress >= 100){
+        progress = 100;
+        clearInterval(timer);
+        hint.classList.add('show');
+        document.addEventListener('click', closeIntro);
+        document.addEventListener('keydown', closeIntro);
+        document.addEventListener('touchstart', closeIntro);
+      }
+      bar.style.width = progress + '%';
+      pct.textContent = Math.floor(progress) + '%';
+    }, 140);
+
+    // safety net: never let the intro block the page for more than 8s,
+    // in case the tap/click/keydown listeners don't fire for some reason
+    setTimeout(closeIntro, 8000);
+  })();
+</script>
+
+<script>
+  (function(){
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // scroll reveal
+    var revealEls = document.querySelectorAll('.reveal, .reveal-stagger, .stamp');
+    if(reduced){
+      revealEls.forEach(function(el){ el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      revealEls.forEach(function(el){ io.observe(el); });
+
+      // safety net: some preview/embedded contexts never fire the observer
+      // (fixed-height iframe, no real scrolling, etc). Force visibility after
+      // a short delay so content/forms are never permanently invisible.
+      setTimeout(function(){
+        revealEls.forEach(function(el){ el.classList.add('in'); });
+      }, 2500);
+    }
+
+    // count-up numbers in ledger strip
+    var counters = document.querySelectorAll('.val[data-count]');
+    function animateCount(el){
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      if(reduced){ el.textContent = target + suffix; return; }
+      var start = 0;
+      var duration = 1200;
+      var startTime = null;
+      function step(ts){
+        if(!startTime) startTime = ts;
+        var progress = Math.min((ts - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if(progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    var counted = false;
+    function triggerCounters(){
+      if(counted) return;
+      counted = true;
+      counters.forEach(animateCount);
+    }
+    // trigger once intro closes (hero is above the fold)
+    document.addEventListener('click', triggerCounters, { once:true });
+    document.addEventListener('keydown', triggerCounters, { once:true });
+    document.addEventListener('touchstart', triggerCounters, { once:true });
+    setTimeout(triggerCounters, 4000);
+
+    // skill stats bars + percentage count-up on scroll
+    var skillStats = document.querySelector('.skill-stats');
+    if(skillStats){
+      function fillSkills(){
+        skillStats.querySelectorAll('.skill-bar-fill').forEach(function(bar){
+          bar.style.width = bar.getAttribute('data-width') + '%';
+        });
+        skillStats.querySelectorAll('.skill-pct').forEach(function(pctEl){
+          var target = parseInt(pctEl.getAttribute('data-target'), 10);
+          if(reduced){ pctEl.textContent = target + '%'; return; }
+          var startTime = null;
+          var duration = 1100;
+          function step(ts){
+            if(!startTime) startTime = ts;
+            var progress = Math.min((ts - startTime) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            pctEl.textContent = Math.round(eased * target) + '%';
+            if(progress < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+      if(reduced){
+        fillSkills();
+      } else {
+        var skillIO = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){
+              fillSkills();
+              skillIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        skillIO.observe(skillStats);
+      }
+    }
+  })();
+</script>
+
+<script>
+  (function(){
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // scroll progress bar
+    var progressBar = document.getElementById('scrollProgress');
+    var backToTop = document.getElementById('backToTop');
+    function onScroll(){
+      var scrollTop = window.scrollY;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = pct + '%';
+      backToTop.classList.toggle('show', scrollTop > 500);
+    }
+    document.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+
+    backToTop.addEventListener('click', function(){
+      window.scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+
+    // active nav link on scroll
+    var navLinks = document.querySelectorAll('.navlinks a');
+    var sections = Array.prototype.slice.call(navLinks).map(function(link){
+      return document.querySelector(link.getAttribute('href'));
+    }).filter(Boolean);
+
+    var navIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var id = '#' + entry.target.id;
+        var link = document.querySelector('.navlinks a[href="' + id + '"]');
+        if(!link) return;
+        if(entry.isIntersecting){
+          navLinks.forEach(function(l){ l.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    sections.forEach(function(sec){ navIO.observe(sec); });
+
+    // subtle photo tilt (desktop, fine pointer only)
+    var photoFrame = document.querySelector('.photo-frame');
+    if(photoFrame && !reduced && window.matchMedia('(pointer:fine)').matches){
+      photoFrame.addEventListener('mousemove', function(e){
+        var rect = photoFrame.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        photoFrame.style.transform = 'rotate(-2deg) rotateY(' + (x * 10) + 'deg) rotateX(' + (y * -10) + 'deg)';
+      });
+      photoFrame.addEventListener('mouseleave', function(){
+        photoFrame.style.transform = 'rotate(-2deg) rotateY(0) rotateX(0)';
+      });
+    }
+  })();
+</script>
+
+<script>
+  (function(){
+    var records = {
+      'proj-1': {
+        ref: 'PRJ/2025/001',
+        title: 'Ledgerly — Platform Keuangan UMKM',
+        meta: 'Jan — Jun 2025 · PT Teknologi Nusantara',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Survei+Lapangan', caption:'Survei kebutuhan mitra UMKM' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Implementasi', caption:'Implementasi sistem di kantor' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Pelatihan', caption:'Pelatihan pengguna akhir' }
+        ],
+        certTitle:'Sertifikat Penyelesaian Proyek',
+        certIssuer:'Diterbitkan oleh PT Teknologi Nusantara · No. SRT/2025/014',
+        identity:[
+          ['Pelaksana','Claura Sita Ramdiny'],
+          ['Peran','Lead Developer'],
+          ['Periode','Jan — Jun 2025'],
+          ['Status','Terverifikasi ✓']
+        ]
+      },
+      'proj-2': {
+        ref: 'PRJ/2024/017',
+        title: 'SIAKU — Sistem Informasi Akuntansi Kampus',
+        meta: 'Agu — Des 2024 · Unit Usaha Kampus',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Analisis+Sistem', caption:'Analisis kebutuhan unit usaha' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Uji+Coba', caption:'Uji coba modul jurnal' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Serah+Terima', caption:'Serah terima sistem' }
+        ],
+        certTitle:'Sertifikat Serah Terima Sistem',
+        certIssuer:'Diterbitkan oleh Unit Usaha Kampus · No. SRT/2024/071',
+        identity:[
+          ['Pelaksana','Claura Sita Ramdiny'],
+          ['Peran','Full-Stack Developer'],
+          ['Periode','Agu — Des 2024'],
+          ['Status','Terverifikasi ✓']
+        ]
+      },
+      'proj-3': {
+        ref: 'PRJ/2024/009',
+        title: 'Rute — Optimasi Pengiriman Logistik',
+        meta: 'Mar — Jul 2024 · Mitra Logistik',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Observasi+Armada', caption:'Observasi rute armada' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Deploy+Sistem', caption:'Deployment sistem rute' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Evaluasi', caption:'Evaluasi hasil optimasi' }
+        ],
+        certTitle:'Sertifikat Evaluasi Kinerja Sistem',
+        certIssuer:'Diterbitkan oleh Mitra Logistik · No. SRT/2024/039',
+        identity:[
+          ['Pelaksana','Claura Sita Ramdiny'],
+          ['Peran','Backend Engineer'],
+          ['Periode','Mar — Jul 2024'],
+          ['Status','Terverifikasi ✓']
+        ]
+      },
+      'proj-4': {
+        ref: 'PRJ/2023/022',
+        title: 'Studio Kit — Design System Internal',
+        meta: 'Jan — Apr 2023 · Tim Produk Internal',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Workshop+Desain', caption:'Workshop lintas tim' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Dokumentasi', caption:'Dokumentasi komponen' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Rilis', caption:'Peluncuran ke 6 tim' }
+        ],
+        certTitle:'Sertifikat Kontribusi Proyek Internal',
+        certIssuer:'Diterbitkan oleh Divisi Produk · No. SRT/2023/018',
+        identity:[
+          ['Pelaksana','Claura Sita Ramdiny'],
+          ['Peran','Frontend Developer'],
+          ['Periode','Jan — Apr 2023'],
+          ['Status','Terverifikasi ✓']
+        ]
+      },
+      'proj-5': {
+        ref: 'PRJ/2023/031',
+        title: 'Kasir Pro — Aplikasi POS Multi-Cabang',
+        meta: 'Jun — Nov 2023 · Klien Retail',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Setup+Toko', caption:'Setup POS di toko cabang' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Pelatihan+Kasir', caption:'Pelatihan penggunaan kasir' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Laporan+Penjualan', caption:'Dashboard laporan penjualan' }
+        ],
+        certTitle:'Sertifikat Serah Terima Proyek',
+        certIssuer:'Diterbitkan oleh Klien Retail · No. SRT/2023/031',
+        identity:[
+          ['Pelaksana','Claura Sita Ramdiny'],
+          ['Peran','Full-Stack Developer'],
+          ['Periode','Jun — Nov 2023'],
+          ['Status','Terverifikasi ✓']
+        ]
+      },
+      'proj-6': {
+        ref: 'PRJ/2022/018',
+        title: 'PayrollEase — Sistem Penggajian Otomatis',
+        meta: 'Feb — Jul 2022 · Perusahaan Menengah',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Analisis+Kebutuhan', caption:'Analisis kebutuhan payroll' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Uji+Coba', caption:'Uji coba perhitungan gaji' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Go+Live', caption:'Peluncuran sistem' }
+        ],
+        certTitle:'Sertifikat Evaluasi Kinerja Sistem',
+        certIssuer:'Diterbitkan oleh Divisi HR · No. SRT/2022/018',
+        identity:[
+          ['Pelaksana','Claura Sita Ramdiny'],
+          ['Peran','Backend Developer'],
+          ['Periode','Feb — Jul 2022'],
+          ['Status','Terverifikasi ✓']
+        ]
+      },
+      'proj-7': {
+        ref: 'PRJ/2022/005',
+        title: 'Audita — Dashboard Audit Internal',
+        meta: 'Jan — Apr 2022 · Divisi Internal Audit',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Wawancara+Audit', caption:'Wawancara kebutuhan audit' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Prototipe', caption:'Prototipe dashboard' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Rilis+Dashboard', caption:'Rilis ke divisi audit' }
+        ],
+        certTitle:'Sertifikat Kontribusi Proyek Internal',
+        certIssuer:'Diterbitkan oleh Divisi Internal Audit · No. SRT/2022/005',
+        identity:[
+          ['Pelaksana','Claura Sita Ramdiny'],
+          ['Peran','Frontend Developer'],
+          ['Periode','Jan — Apr 2022'],
+          ['Status','Terverifikasi ✓']
+        ]
+      },
+      'exp-1': {
+        ref: 'EXP/2023/001',
+        title: 'Senior Software Developer',
+        meta: 'PT Teknologi Nusantara · 2023 — Sekarang',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Ruang+Kerja', caption:'Aktivitas tim engineering' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Rapat+Proyek', caption:'Rapat perencanaan proyek' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Mentoring', caption:'Sesi mentoring junior' }
+        ],
+        certTitle:'Surat Keterangan Kerja',
+        certIssuer:'Diterbitkan oleh HRD PT Teknologi Nusantara · No. SK/2023/141',
+        identity:[
+          ['Nama','Claura Sita Ramdiny'],
+          ['Jabatan','Senior Software Developer'],
+          ['Periode','2023 — Sekarang'],
+          ['Status','Aktif ✓']
+        ]
+      },
+      'exp-2': {
+        ref: 'EXP/2021/007',
+        title: 'Full-Stack Developer',
+        meta: 'Startup Rintisan XYZ · 2021 — 2023',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Peluncuran+MVP', caption:'Peluncuran produk MVP' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Tim+Startup', caption:'Kolaborasi tim inti' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Demo+Produk', caption:'Demo produk ke investor' }
+        ],
+        certTitle:'Surat Keterangan Pengalaman Kerja',
+        certIssuer:'Diterbitkan oleh Startup Rintisan XYZ · No. SK/2023/002',
+        identity:[
+          ['Nama','Claura Sita Ramdiny'],
+          ['Jabatan','Full-Stack Developer'],
+          ['Periode','2021 — 2023'],
+          ['Status','Selesai ✓']
+        ]
+      },
+      'exp-3': {
+        ref: 'EXP/2019/003',
+        title: 'Frontend Developer',
+        meta: 'Agensi Digital ABC · 2019 — 2021',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Proyek+Klien', caption:'Kunjungan proyek klien' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Presentasi', caption:'Presentasi hasil desain' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Serah+Terima', caption:'Serah terima ke klien' }
+        ],
+        certTitle:'Surat Keterangan Pengalaman Kerja',
+        certIssuer:'Diterbitkan oleh Agensi Digital ABC · No. SK/2021/056',
+        identity:[
+          ['Nama','Claura Sita Ramdiny'],
+          ['Jabatan','Frontend Developer'],
+          ['Periode','2019 — 2021'],
+          ['Status','Selesai ✓']
+        ]
+      },
+      'exp-4': {
+        ref: 'EXP/2018/012',
+        title: 'Junior Web Developer',
+        meta: 'CV Solusi Digital · 2018 — 2019',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Ruang+Kerja', caption:'Aktivitas tim kecil' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Meeting+Klien', caption:'Diskusi kebutuhan klien' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Serah+Terima', caption:'Serah terima website' }
+        ],
+        certTitle:'Surat Keterangan Pengalaman Kerja',
+        certIssuer:'Diterbitkan oleh CV Solusi Digital · No. SK/2019/007',
+        identity:[
+          ['Nama','Claura Sita Ramdiny'],
+          ['Jabatan','Junior Web Developer'],
+          ['Periode','2018 — 2019'],
+          ['Status','Selesai ✓']
+        ]
+      },
+      'exp-5': {
+        ref: 'EXP/2017/004',
+        title: 'Staf Akuntansi Paruh Waktu',
+        meta: 'Koperasi Simpan Pinjam Sejahtera · 2017 — 2018',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Pencatatan+Kas', caption:'Pencatatan transaksi kas' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Rekonsiliasi', caption:'Rekonsiliasi buku anggota' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Laporan+Bulanan', caption:'Penyusunan laporan bulanan' }
+        ],
+        certTitle:'Surat Keterangan Kerja',
+        certIssuer:'Diterbitkan oleh Koperasi Simpan Pinjam Sejahtera · No. SK/2018/002',
+        identity:[
+          ['Nama','Claura Sita Ramdiny'],
+          ['Jabatan','Staf Akuntansi Paruh Waktu'],
+          ['Periode','2017 — 2018'],
+          ['Status','Selesai ✓']
+        ]
+      },
+      'exp-6': {
+        ref: 'EXP/2016/009',
+        title: 'Asisten Laboratorium Komputer',
+        meta: 'Kampus Politeknik · 2016 — 2017',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Praktikum', caption:'Mendampingi sesi praktikum' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Instalasi+Software', caption:'Instalasi software akuntansi' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Bimbingan', caption:'Bimbingan mahasiswa' }
+        ],
+        certTitle:'Surat Keterangan Asisten Laboratorium',
+        certIssuer:'Diterbitkan oleh Kampus Politeknik · No. SK/2017/014',
+        identity:[
+          ['Nama','Claura Sita Ramdiny'],
+          ['Jabatan','Asisten Laboratorium Komputer'],
+          ['Periode','2016 — 2017'],
+          ['Status','Selesai ✓']
+        ]
+      },
+      'exp-7': {
+        ref: 'EXP/2015/002',
+        title: 'Magang Administrasi Keuangan',
+        meta: 'PT Mitra Sejahtera · 2015 — 2016',
+        photos: [
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Input+Data', caption:'Input data keuangan harian' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Arsip+Dokumen', caption:'Pengarsipan dokumen' },
+          { url:'https://via.placeholder.com/300x200/171C27/8B8F98?text=Laporan+Bulanan', caption:'Penyusunan laporan sederhana' }
+        ],
+        certTitle:'Surat Keterangan Magang',
+        certIssuer:'Diterbitkan oleh PT Mitra Sejahtera · No. SK/2016/003',
+        identity:[
+          ['Nama','Claura Sita Ramdiny'],
+          ['Jabatan','Magang Administrasi Keuangan'],
+          ['Periode','2015 — 2016'],
+          ['Status','Selesai ✓']
+        ]
+      }
+    };
+
+    var overlay = document.getElementById('dossierOverlay');
+    var refEl = document.getElementById('dossierRef');
+    var titleEl = document.getElementById('dossierTitle');
+    var metaEl = document.getElementById('dossierMeta');
+    var photosEl = document.getElementById('dossierPhotos');
+    var certTitleEl = document.getElementById('dossierCertTitle');
+    var certIssuerEl = document.getElementById('dossierCertIssuer');
+    var identityEl = document.getElementById('dossierIdentity');
+    var closeBtn = document.getElementById('dossierClose');
+    var lastFocused = null;
+    var activeMarkerEl = null;
+
+    function openDossier(key, sourceEl){
+      var d = records[key];
+      if(!d) return;
+      refEl.textContent = 'No. Berkas ' + d.ref;
+      titleEl.textContent = d.title;
+      metaEl.textContent = d.meta;
+      photosEl.innerHTML = d.photos.map(function(p){
+        return '<div class="doc-photo"><img src="' + p.url + '" alt="' + p.caption + '"><span>' + p.caption + '</span></div>';
+      }).join('');
+      certTitleEl.textContent = d.certTitle;
+      certIssuerEl.textContent = d.certIssuer;
+      identityEl.innerHTML = d.identity.map(function(pair){
+        var isStatus = pair[0] === 'Status';
+        return '<div class="identity-cell"><span class="id-lbl">' + pair[0] + '</span><span class="id-val' + (isStatus ? ' verified' : '') + '">' + pair[1] + '</span></div>';
+      }).join('');
+
+      if(activeMarkerEl) activeMarkerEl.classList.remove('is-open');
+      activeMarkerEl = sourceEl || null;
+      if(activeMarkerEl) activeMarkerEl.classList.add('is-open');
+
+      lastFocused = document.activeElement;
+      overlay.classList.add('open');
+      document.body.classList.add('locked');
+      closeBtn.focus();
+    }
+
+    function closeDossier(){
+      overlay.classList.remove('open');
+      document.body.classList.remove('locked');
+      if(activeMarkerEl) activeMarkerEl.classList.remove('is-open');
+      activeMarkerEl = null;
+      if(lastFocused) lastFocused.focus();
+    }
+
+    document.querySelectorAll('[data-record]').forEach(function(el){
+      el.addEventListener('click', function(){ openDossier(el.getAttribute('data-record'), el); });
+      el.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          openDossier(el.getAttribute('data-record'), el);
+        }
+      });
+    });
+
+    closeBtn.addEventListener('click', closeDossier);
+    overlay.addEventListener('click', function(e){
+      if(e.target === overlay) closeDossier();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && overlay.classList.contains('open')) closeDossier();
+    });
+  })();
+</script>
+
+<script>
+  (function(){
+    // copy email to clipboard
+    var copyBtn = document.getElementById('copyEmailBtn');
+    var emailLink = document.getElementById('emailLink');
+    if(copyBtn && emailLink){
+      copyBtn.addEventListener('click', function(){
+        var email = emailLink.textContent.trim();
+        function showCopied(){
+          copyBtn.textContent = 'Tersalin ✓';
+          copyBtn.classList.add('copied');
+          setTimeout(function(){
+            copyBtn.textContent = 'Salin';
+            copyBtn.classList.remove('copied');
+          }, 1800);
+        }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(email).then(showCopied).catch(function(){
+            copyBtn.textContent = 'Gagal';
+            setTimeout(function(){ copyBtn.textContent = 'Salin'; }, 1800);
+          });
+        } else {
+          var tmp = document.createElement('textarea');
+          tmp.value = email;
+          document.body.appendChild(tmp);
+          tmp.select();
+          try{ document.execCommand('copy'); showCopied(); }catch(e){}
+          document.body.removeChild(tmp);
+        }
+      });
+    }
+  })();
+</script>
+
+<script>
+  (function(){
+    var el = document.getElementById('calcText');
+    if(!el) return;
+    var phrases = [
+      '1 + 1 = 2',
+      'const balance = debit === kredit;',
+      '4.250.000 - 1.750.000 = 2.500.000',
+      'if (saldo < 0) return "tidak balance";',
+      '12 proyek + 7 pengalaman = 19 cerita',
+      'function rekonsiliasi() { return true; }'
+    ];
+    var pIndex = 0, cIndex = 0, deleting = false;
+    var typeSpeed = 45, deleteSpeed = 25, pause = 1400;
+
+    function tick(){
+      var current = phrases[pIndex];
+      if(!deleting){
+        cIndex++;
+        el.textContent = current.slice(0, cIndex);
+        if(cIndex === current.length){
+          deleting = true;
+          setTimeout(tick, pause);
+          return;
+        }
+        setTimeout(tick, typeSpeed);
+      } else {
+        cIndex--;
+        el.textContent = current.slice(0, cIndex);
+        if(cIndex === 0){
+          deleting = false;
+          pIndex = (pIndex + 1) % phrases.length;
+          setTimeout(tick, 300);
+          return;
+        }
+        setTimeout(tick, deleteSpeed);
+      }
+    }
+
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      el.textContent = phrases[0];
+    } else {
+      tick();
+    }
+  })();
+</script>
+
+<script>
+  (function(){
+    var form = document.getElementById('feedbackForm');
+    var note = document.getElementById('feedbackNote');
+    var listEl = document.getElementById('feedbackList');
+    if(!form || !listEl) return;
+
+    // ====== ISI DENGAN CONFIG FIREBASE KAMU (lihat panduan setup) ======
+    var firebaseConfig = {
+      apiKey: "AIzaSyD4XXHokvMNF98sP1KuniefPZPXf-nXSZQ",
+      authDomain: "claura-portfolio.firebaseapp.com",
+      projectId: "claura-portfolio",
+      storageBucket: "claura-portfolio.firebasestorage.app",
+      messagingSenderId: "383396848420",
+      appId: "1:383396848420:web:4670f16e4092c7fa4a09b1"
+    };
+    // =====================================================================
+
+    var notConfigured = firebaseConfig.apiKey.indexOf('GANTI') !== -1;
+
+    function escapeHtml(str){
+      var div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function formatTime(ts){
+      var d = ts && ts.toDate ? ts.toDate() : new Date();
+      return d.toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' }) +
+        ' · ' + d.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+    }
+
+    function renderEntries(docs){
+      if(docs.length === 0){
+        listEl.innerHTML = '<div class="feedback-empty">Belum ada masukan. Jadilah yang pertama.</div>';
+        return;
+      }
+      listEl.innerHTML = docs.map(function(d){
+        var entry = d.data();
+        return '<div class="feedback-item">' +
+          '<div class="feedback-item-head">' +
+            '<span class="feedback-item-name">' + escapeHtml(entry.name || 'Anonim') + '</span>' +
+            '<span class="feedback-item-time">' + formatTime(entry.time) + '</span>' +
+          '</div>' +
+          '<div class="feedback-item-msg">' + escapeHtml(entry.message || '') + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    if(notConfigured){
+      listEl.innerHTML = '<div class="feedback-empty">Wall masukan belum aktif — Firebase belum dikonfigurasi.</div>';
+    } else {
+      firebase.initializeApp(firebaseConfig);
+      var db = firebase.firestore();
+      var feedbackRef = db.collection('feedback').orderBy('time', 'desc').limit(100);
+
+      feedbackRef.onSnapshot(function(snapshot){
+        renderEntries(snapshot.docs);
+      }, function(err){
+        console.error(err);
+        listEl.innerHTML = '<div class="feedback-empty">Gagal memuat masukan. Coba muat ulang halaman.</div>';
+      });
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('fbName').value.trim() || 'Anonim';
+      var isAnon = document.getElementById('fbAnon').checked;
+      if(isAnon) name = 'Anonim';
+      var message = document.getElementById('fbMessage').value.trim();
+      if(!message){
+        note.textContent = 'Tulis pesannya dulu ya.';
+        return;
+      }
+      if(notConfigured){
+        note.textContent = 'Wall masukan belum aktif (Firebase belum dikonfigurasi).';
+        return;
+      }
+      var submitBtn = form.querySelector('button[type=submit]');
+      submitBtn.disabled = true;
+      firebase.firestore().collection('feedback').add({
+        name: name,
+        message: message,
+        time: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(function(){
+        form.reset();
+        note.textContent = 'Terkirim. Terima kasih atas masukannya!';
+        setTimeout(function(){ note.textContent = ''; }, 3000);
+      }).catch(function(err){
+        console.error(err);
+        note.textContent = 'Gagal mengirim. Coba lagi ya.';
+      }).finally(function(){
+        submitBtn.disabled = false;
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
